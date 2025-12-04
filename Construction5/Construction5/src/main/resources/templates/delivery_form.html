@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>New Delivery</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+    <!-- Styling -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccd1d9;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border-color: #3949ab;
+            outline: none;
+            box-shadow: 0 0 4px rgba(57, 73, 171, 0.3);
+        }
+
+        button {
+            width: 100%;
+            background: #3949ab;
+            color: white;
+            padding: 12px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #303f9f;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: #3949ab;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Material Delivery</h1>
+
+    <form th:action="@{/deliveries}" method="post">
+
+        <label>Material</label>
+        <select name="materialId" required>
+            <option value="" disabled selected>Select Material</option>
+            <option th:each="m : ${materials}"
+                    th:value="${m.id}"
+                    th:text="${m.name}">
+            </option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="deliveredQuantity" min="0" required/>
+
+        <label>Supplier Name</label>
+        <input type="text" name="supplierName" required/>
+
+        <button type="submit">Record Delivery</button>
+    </form>
+
+    <div class="back-link">
+        <a th:href="@{/index}">⬅ Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

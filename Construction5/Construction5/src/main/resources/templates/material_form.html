@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Add Material</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #eef3f8;
+            color: #333;
+        }
+
+        .navbar {
+            background: #1e3c72;
+            padding: 18px;
+            text-align: center;
+            color: white;
+            font-size: 26px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #1e3c72;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccd4dd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #1e88e5;
+            box-shadow: 0 0 4px rgba(30,136,229,0.4);
+        }
+
+        .button {
+            width: 100%;
+            padding: 12px;
+            background: #1e88e5;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    🏗 Construction Tracker
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2><i class="fa-solid fa-box"></i> Add New Material</h2>
+
+        <form th:action="@{/materials}" method="post" th:object="${material}">
+            <label>Material Name</label>
+            <input type="text" th:field="*{name}" placeholder="Enter material name" required/>
+
+            <label>Quantity</label>
+            <input type="number" th:field="*{quantity}" min="0" placeholder="Enter quantity" required/>
+
+            <button class="button" type="submit">
+                <i class="fa-solid fa-save"></i> Save Material
+            </button>
+        </form>
+
+        <a th:href="@{/index}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
